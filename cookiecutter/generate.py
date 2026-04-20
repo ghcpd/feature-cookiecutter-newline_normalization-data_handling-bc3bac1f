@@ -282,6 +282,11 @@ def generate_file(
     # This is a by-design Jinja issue
     infile_fwd_slashes = infile.replace(os.path.sep, '/')
 
+    # Detect newlines from the original source file before Jinja2 normalizes them
+    with open(infile, 'rb') as f:
+        raw_content = f.read()
+    source_newline = _detect_newline_from_raw(raw_content)
+
     # Render the file
     try:
         tmpl = env.get_template(infile_fwd_slashes)
@@ -292,7 +297,7 @@ def generate_file(
         raise
     rendered_file = tmpl.render(**context)
 
-    newline = _detect_newline(context, rendered_file)
+    newline = _detect_newline(context, rendered_file, source_newline)
 
     logger.debug('Writing contents to file %s', outfile)
 
@@ -303,19 +308,36 @@ def generate_file(
     shutil.copymode(infile, outfile)
 
 
+def _detect_newline_from_raw(raw_content: bytes) -> str | None:
+    """Detect the newline style from raw bytes of a file.
+
+    :param raw_content: The raw bytes of the file.
+    :return: The detected newline character string, or None if no newlines found.
+    """
+    if b'\r\n' in raw_content:
+        return '\r\n'
+    elif b'\r' in raw_content:
+        return '\r'
+    elif b'\n' in raw_content:
+        return '\n'
+    return None
+
+
 def _detect_newline(
     context: dict[str, Any],
     rendered_content: str,
+    source_newline: str | None = None,
 ) -> str | None:
     """Detect the appropriate newline character for the output file.
 
     Checks context configuration first, then falls back to auto-detection
-    from the rendered content. Supports ``_new_lines`` for explicit newline
-    configuration and ``_newline_normalization`` for standardizing line
-    endings across the entire generated project.
+    from the source file's original newline style. Supports ``_new_lines``
+    for explicit newline configuration and ``_newline_normalization`` for
+    standardizing line endings across the entire generated project.
 
     :param context: cookiecutter context dict.
     :param rendered_content: The rendered file content to detect newlines from.
+    :param source_newline: The newline style detected from the original source file.
     :return: The newline character string to use, or None for platform default.
     """
     if context['cookiecutter'].get('_new_lines', False):
@@ -341,7 +363,12 @@ def _detect_newline(
             normalization,
         )
 
-    # Auto-detect newline style from rendered content
+    # Use the newline style detected from the original source file
+    if source_newline is not None:
+        logger.debug('Using source file newline character %s', repr(source_newline))
+        return source_newline
+
+    # Fall back to auto-detect from rendered content
     if '\r\n' in rendered_content:
         newline = '\r\n'
     elif '\r' in rendered_content:

@@ -1,0 +1,1295 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `61d77a7e-aa26-4502-979b-f7944e4c30f0`  
+> - **Started:** 4/20/2026, 7:02:10 AM  
+> - **Duration:** 2m 35s  
+> - **Exported:** 4/20/2026, 7:04:46 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_9bc1d38b.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `bash`
+
+**Read task instructions**
+
+$ cat /tmp/prompt_9bc1d38b.txt
+
+<details>
+<summary>37 lines</summary>
+
+````
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo  (read & edit files here)
+- Docker container: bugbash-daf6c45b  (test here, repo mounted at /repo)
+
+## Problem Statement
+## CRLF line endings are converted to LF after upgrading
+
+I just updated to the latest version and my generated files are losing their Windows-style line endings. I have some templates that specifically use CRLF (\r\n) line endings because they need to work on Windows machines. Before the update, cookiecutter would preserve those line endings in the generated output. Now everything comes out with just LF (\n) line endings.
+
+This is a big problem for us because we generate config files for a mixed Windows/Linux team and some of our tooling is sensitive to line ending style. The .bat files and PowerShell scripts we generate are now broken because they don't have the right line endings anymore.
+
+I haven't changed anything about my templates or my cookiecutter.json. The template files themselves still have CRLF line endings (I checked in a hex editor). But the generated output files all have LF. It's like the tool is ignoring what's in the template and just using Unix line endings for everything.
+
+I'm running on Ubuntu 22.04 with Python 3.10. Could this be a platform issue? Maybe something changed with how Python handles line endings in a newer dependency? I also updated Jinja2 around the same time so maybe that's related.
+
+For what it's worth, templates that originally had LF line endings still generate correctly with LF. It's only the CRLF ones that are broken. And the _new_lines setting in cookiecutter.json still works if I set it explicitly - but I shouldn't have to do that, the auto-detection was working fine before.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-daf6c45b bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-daf6c45b bash -c "cd /repo && python3 -m pytest tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf tests/test_generate_files.py::test_generate_files_with_windows_newline -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-daf6c45b bash -c "cd /repo && python3 -m pytest tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf tests/test_generate_files.py::test_generate_files_with_windows_newline -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
+<exited with exit code 0>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter
+
+<details>
+<summary>18 lines</summary>
+
+```
+__init__.py
+__main__.py
+cli.py
+config.py
+environment.py
+exceptions.py
+extensions.py
+find.py
+generate.py
+hooks.py
+log.py
+main.py
+prompt.py
+replay.py
+repository.py
+utils.py
+vcs.py
+zipfile.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py
+
+```
+File too large to read at once (21.1 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. """Functions for generating a project from a project template."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import fnmatch
+6. import json
+7. import logging
+8. import os
+9. import shutil
+10. import warnings
+11. from collections import OrderedDict
+12. from pathlib import Path
+13. from typing import Any
+14. 
+15. from binaryornot.check import is_binary
+16. from jinja2 import Environment, FileSystemLoader
+17. from jinja2.exceptions import TemplateSyntaxError, UndefinedError
+18. from rich.prompt import InvalidResponse
+19. 
+20. from cookiecutter.exceptions import (
+21.     ContextDecodingException,
+22.     EmptyDirNameException,
+23.     OutputDirExistsException,
+24.     PathTraversalException,
+25.     UndefinedVariableInTemplate,
+26. )
+27. from cookiecutter.find import find_template
+28. from cookiecutter.hooks import run_hook_from_repo_dir
+29. from cookiecutter.prompt import YesNoPrompt
+30. from cookiecutter.utils import (
+31.     create_env_with_context,
+32.     make_sure_path_exists,
+33.     rmtree,
+34.     work_in,
+35. )
+36. 
+37. logger = logging.getLogger(__name__)
+38. 
+39. 
+40. def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
+41.     """Check whether the given `path` should only be copied and not rendered.
+42. 
+43.     Returns True if `path` matches a pattern in the given `context` dict,
+44.     otherwise False.
+45. 
+46.     :param path: A file-system path referring to a file or dir that
+47.         should be rendered or just copied.
+48.     :param context: cookiecutter context.
+49.     """
+50.     try:
+51.         for dont_render in context['cookiecutter']['_copy_without_render']:
+52.             if fnmatch.fnmatch(path, dont_render):
+53.                 return True
+54.     except KeyError:
+55.         return False
+56. 
+57.     return False
+58. 
+59. 
+60. def is_excluded_path(path: str, context: dict[str, Any]) -> bool:
+61.     """Check whether the given `path` should be excluded from generation.
+62. 
+63.     Returns True if `path` matches a pattern in the ``_exclude_patterns``
+64.     list in the given `context` dict, otherwise False. This allows template
+65.     authors to specify files or directories that should be skipped entirely
+66.     during project generation.
+67. 
+68.     :param path: A file-system path referring to a file or dir that
+69.         should be checked for exclusion.
+70.     :param context: cookiecutter context.
+71.     """
+72.     try:
+73.         for pattern in context['cookiecutter']['_exclude_patterns']:
+74.             if fnmatch.fnmatch(path, pattern):
+75.                 logger.debug('Path %s matches exclusion pattern %s', path, pattern)
+76.                 return True
+77.     except KeyError:
+78.         return False
+79. 
+80.     return False
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 80-180)
+
+<details>
+<summary>101 lines</summary>
+
+```
+80.     return False
+81. 
+82. 
+83. def validate_rendered_path(
+84.     rendered_path: str,
+85.     base_dir: str,
+86. ) -> None:
+87.     """Validate that a rendered path doesn't escape the base directory.
+88. 
+89.     Checks that the resolved output path is contained within the expected
+90.     base directory, preventing path traversal attacks via template variables
+91.     that resolve to sequences like ``../`` or absolute paths.
+92. 
+93.     :param rendered_path: The fully resolved output path after template rendering.
+94.     :param base_dir: The base directory that all output must be contained within.
+95.     :raises PathTraversalException: If the rendered path escapes the base directory.
+96.     """
+97.     resolved = os.path.normpath(os.path.realpath(rendered_path))
+98.     base = os.path.normpath(os.path.realpath(base_dir))
+99. 
+100.     if not resolved.startswith(base + os.sep) and resolved != base:
+101.         msg = (
+102.             f"Rendered path '{rendered_path}' would escape the output directory "
+103.             f"'{base_dir}'. This may indicate a path traversal attempt in template "
+104.             f"variables."
+105.         )
+106.         raise PathTraversalException(msg)
+107. 
+108. 
+109. def apply_overwrites_to_context(
+110.     context: dict[str, Any],
+111.     overwrite_context: dict[str, Any],
+112.     *,
+113.     in_dictionary_variable: bool = False,
+114. ) -> None:
+115.     """Modify the given context in place based on the overwrite_context."""
+116.     for variable, overwrite in overwrite_context.items():
+117.         if variable not in context:
+118.             if not in_dictionary_variable:
+119.                 # We are dealing with a new variable on first level, ignore
+120.                 continue
+121.             # We are dealing with a new dictionary variable in a deeper level
+122.             context[variable] = overwrite
+123. 
+124.         context_value = context[variable]
+125.         if isinstance(context_value, list):
+126.             if in_dictionary_variable:
+127.                 context[variable] = overwrite
+128.                 continue
+129.             if isinstance(overwrite, list):
+130.                 # We are dealing with a multichoice variable
+131.                 # Let's confirm all choices are valid for the given context
+132.                 if set(overwrite).issubset(set(context_value)):
+133.                     context[variable] = overwrite
+134.                 else:
+135.                     msg = (
+136.                         f"{overwrite} provided for multi-choice variable "
+137.                         f"{variable}, but valid choices are {context_value}"
+138.                     )
+139.                     raise ValueError(msg)
+140.             else:
+141.                 # We are dealing with a choice variable
+142.                 if overwrite in context_value:
+143.                     # This overwrite is actually valid for the given context
+144.                     # Let's set it as default (by definition first item in list)
+145.                     # see ``cookiecutter.prompt.prompt_choice_for_config``
+146.                     context_value.remove(overwrite)
+147.                     context_value.insert(0, overwrite)
+148.                 else:
+149.                     msg = (
+150.                         f"{overwrite} provided for choice variable "
+151.                         f"{variable}, but the choices are {context_value}."
+152.                     )
+153.                     raise ValueError(msg)
+154.         elif isinstance(context_value, dict) and isinstance(overwrite, dict):
+155.             # Partially overwrite some keys in original dict
+156.             apply_overwrites_to_context(
+157.                 context_value, overwrite, in_dictionary_variable=True
+158.             )
+159.             context[variable] = context_value
+160.         elif isinstance(context_value, bool) and isinstance(overwrite, str):
+161.             # We are dealing with a boolean variable
+162.             # Convert overwrite to its boolean counterpart
+163.             try:
+164.                 context[variable] = YesNoPrompt().process_response(overwrite)
+165.             except InvalidResponse as err:
+166.                 msg = (
+167.                     f"{overwrite} provided for variable "
+168.                     f"{variable} could not be converted to a boolean."
+169.                 )
+170.                 raise ValueError(msg) from err
+171.         else:
+172.             # Simply overwrite the value for this variable
+173.             context[variable] = overwrite
+174. 
+175. 
+176. def generate_context(
+177.     context_file: str = 'cookiecutter.json',
+178.     default_context: dict[str, Any] | None = None,
+179.     extra_context: dict[str, Any] | None = None,
+180. ) -> dict[str, Any]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 180-300)
+
+<details>
+<summary>121 lines</summary>
+
+```
+180. ) -> dict[str, Any]:
+181.     """Generate the context for a Cookiecutter project template.
+182. 
+183.     Loads the JSON file as a Python object, with key being the JSON filename.
+184. 
+185.     :param context_file: JSON file containing key/value pairs for populating
+186.         the cookiecutter's variables.
+187.     :param default_context: Dictionary containing config to take into account.
+188.     :param extra_context: Dictionary containing configuration overrides
+189.     """
+190.     context = OrderedDict([])
+191. 
+192.     try:
+193.         with open(context_file, encoding='utf-8') as file_handle:
+194.             obj = json.load(file_handle, object_pairs_hook=OrderedDict)
+195.     except ValueError as e:
+196.         # JSON decoding error.  Let's throw a new exception that is more
+197.         # friendly for the developer or user.
+198.         full_fpath = os.path.abspath(context_file)
+199.         json_exc_message = str(e)
+200.         our_exc_message = (
+201.             f"JSON decoding error while loading '{full_fpath}'. "
+202.             f"Decoding error details: '{json_exc_message}'"
+203.         )
+204.         raise ContextDecodingException(our_exc_message) from e
+205. 
+206.     # Add the Python object to the context dictionary
+207.     file_name = os.path.split(context_file)[1]
+208.     file_stem = file_name.split('.')[0]
+209.     context[file_stem] = obj
+210. 
+211.     # Overwrite context variable defaults with the default context from the
+212.     # user's global config, if available
+213.     if default_context:
+214.         try:
+215.             apply_overwrites_to_context(obj, default_context)
+216.         except ValueError as error:
+217.             warnings.warn(f"Invalid default received: {error}")
+218.     if extra_context:
+219.         apply_overwrites_to_context(obj, extra_context)
+220. 
+221.     logger.debug('Context generated is %s', context)
+222.     return context
+223. 
+224. 
+225. def generate_file(
+226.     project_dir: str,
+227.     infile: str,
+228.     context: dict[str, Any],
+229.     env: Environment,
+230.     skip_if_file_exists: bool = False,
+231. ) -> None:
+232.     """Render filename of infile as name of outfile, handle infile correctly.
+233. 
+234.     Dealing with infile appropriately:
+235. 
+236.         a. If infile is a binary file, copy it over without rendering.
+237.         b. If infile is a text file, render its contents and write the
+238.            rendered infile to outfile.
+239. 
+240.     Precondition:
+241. 
+242.         When calling `generate_file()`, the root template dir must be the
+243.         current working directory. Using `utils.work_in()` is the recommended
+244.         way to perform this directory change.
+245. 
+246.     :param project_dir: Absolute path to the resulting generated project.
+247.     :param infile: Input file to generate the file from. Relative to the root
+248.         template dir.
+249.     :param context: Dict for populating the cookiecutter's variables.
+250.     :param env: Jinja2 template execution environment.
+251.     """
+252.     logger.debug('Processing file %s', infile)
+253. 
+254.     # Render the path to the output file (not including the root project dir)
+255.     outfile_tmpl = env.from_string(infile)
+256. 
+257.     outfile = os.path.join(project_dir, outfile_tmpl.render(**context))
+258. 
+259.     # Validate the rendered output path stays within the project directory
+260.     validate_rendered_path(outfile, project_dir)
+261. 
+262.     file_name_is_empty = os.path.isdir(outfile)
+263.     if file_name_is_empty:
+264.         logger.debug('The resulting file name is empty: %s', outfile)
+265.         return
+266. 
+267.     if skip_if_file_exists and os.path.exists(outfile):
+268.         logger.debug('The resulting file already exists: %s', outfile)
+269.         return
+270. 
+271.     logger.debug('Created file at %s', outfile)
+272. 
+273.     # Just copy over binary files. Don't render.
+274.     logger.debug("Check %s to see if it's a binary", infile)
+275.     if is_binary(infile):
+276.         logger.debug('Copying binary %s to %s without rendering', infile, outfile)
+277.         shutil.copyfile(infile, outfile)
+278.         shutil.copymode(infile, outfile)
+279.         return
+280. 
+281.     # Force fwd slashes on Windows for get_template
+282.     # This is a by-design Jinja issue
+283.     infile_fwd_slashes = infile.replace(os.path.sep, '/')
+284. 
+285.     # Render the file
+286.     try:
+287.         tmpl = env.get_template(infile_fwd_slashes)
+288.     except TemplateSyntaxError as exception:
+289.         # Disable translated so that printed exception contains verbose
+290.         # information about syntax error location
+291.         exception.translated = False
+292.         raise
+293.     rendered_file = tmpl.render(**context)
+294. 
+295.     newline = _detect_newline(context, rendered_file)
+296. 
+297.     logger.debug('Writing contents to file %s', outfile)
+298. 
+299.     with open(outfile, 'w', encoding='utf-8', newline=newline) as fh:
+300.         fh.write(rendered_file)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py**
+
+"_detect_newline" (/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py)
+
+```
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py:295:    newline = _detect_newline(context, rendered_file)
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py:306:def _detect_newline(
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 300-370)
+
+<details>
+<summary>71 lines</summary>
+
+```
+300.         fh.write(rendered_file)
+301. 
+302.     # Apply file permissions to output file
+303.     shutil.copymode(infile, outfile)
+304. 
+305. 
+306. def _detect_newline(
+307.     context: dict[str, Any],
+308.     rendered_content: str,
+309. ) -> str | None:
+310.     """Detect the appropriate newline character for the output file.
+311. 
+312.     Checks context configuration first, then falls back to auto-detection
+313.     from the rendered content. Supports ``_new_lines`` for explicit newline
+314.     configuration and ``_newline_normalization`` for standardizing line
+315.     endings across the entire generated project.
+316. 
+317.     :param context: cookiecutter context dict.
+318.     :param rendered_content: The rendered file content to detect newlines from.
+319.     :return: The newline character string to use, or None for platform default.
+320.     """
+321.     if context['cookiecutter'].get('_new_lines', False):
+322.         # Use `_new_lines` from context, if configured.
+323.         newline = context['cookiecutter']['_new_lines']
+324.         logger.debug('Using configured newline character %s', repr(newline))
+325.         return newline
+326. 
+327.     # Check for newline normalization mode
+328.     normalization = context['cookiecutter'].get('_newline_normalization')
+329.     if normalization:
+330.         normalization_map = {
+331.             'unix': '\n',
+332.             'windows': '\r\n',
+333.             'native': os.linesep,
+334.         }
+335.         newline = normalization_map.get(normalization)
+336.         if newline:
+337.             logger.debug('Using normalized newline character %s', repr(newline))
+338.             return newline
+339.         logger.warning(
+340.             'Unknown newline normalization mode: %s, falling back to auto-detection',
+341.             normalization,
+342.         )
+343. 
+344.     # Auto-detect newline style from rendered content
+345.     if '\r\n' in rendered_content:
+346.         newline = '\r\n'
+347.     elif '\r' in rendered_content:
+348.         newline = '\r'
+349.     elif '\n' in rendered_content:
+350.         newline = '\n'
+351.     else:
+352.         newline = None
+353. 
+354.     logger.debug('Using detected newline character %s', repr(newline))
+355.     return newline
+356. 
+357. 
+358. def render_and_create_dir(
+359.     dirname: str,
+360.     context: dict[str, Any],
+361.     output_dir: Path | str,
+362.     environment: Environment,
+363.     overwrite_if_exists: bool = False,
+364. ) -> tuple[Path, bool]:
+365.     """Render name of a directory, create the directory, return its path."""
+366.     if not dirname or dirname == "":
+367.         msg = 'Error: directory name is empty'
+368.         raise EmptyDirNameException(msg)
+369. 
+370.     name_tmpl = environment.from_string(dirname)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/environment.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/environment.py
+
+<details>
+<summary>72 lines</summary>
+
+```
+1. """Jinja2 environment and extensions loading."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import Any
+6. 
+7. from jinja2 import Environment, StrictUndefined
+8. 
+9. from cookiecutter.exceptions import UnknownExtension
+10. 
+11. 
+12. class ExtensionLoaderMixin:
+13.     """Mixin providing sane loading of extensions specified in a given context.
+14. 
+15.     The context is being extracted from the keyword arguments before calling
+16.     the next parent class in line of the child.
+17.     """
+18. 
+19.     def __init__(self, *, context: dict[str, Any] | None = None, **kwargs: Any) -> None:
+20.         """Initialize the Jinja2 Environment object while loading extensions.
+21. 
+22.         Does the following:
+23. 
+24.         1. Establishes default_extensions (currently just a Time feature)
+25.         2. Reads extensions set in the cookiecutter.json _extensions key.
+26.         3. Attempts to load the extensions. Provides useful error if fails.
+27.         """
+28.         context = context or {}
+29. 
+30.         default_extensions = [
+31.             'cookiecutter.extensions.JsonifyExtension',
+32.             'cookiecutter.extensions.RandomStringExtension',
+33.             'cookiecutter.extensions.SlugifyExtension',
+34.             'cookiecutter.extensions.TimeExtension',
+35.             'cookiecutter.extensions.UUIDExtension',
+36.         ]
+37.         extensions = default_extensions + self._read_extensions(context)
+38. 
+39.         try:
+40.             super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
+41.         except ImportError as err:
+42.             msg = f'Unable to load extension: {err}'
+43.             raise UnknownExtension(msg) from err
+44. 
+45.     def _read_extensions(self, context: dict[str, Any]) -> list[str]:
+46.         """Return list of extensions as str to be passed on to the Jinja2 env.
+47. 
+48.         If context does not contain the relevant info, return an empty
+49.         list instead.
+50.         """
+51.         try:
+52.             extensions = context['cookiecutter']['_extensions']
+53.         except KeyError:
+54.             return []
+55.         else:
+56.             return [str(ext) for ext in extensions]
+57. 
+58. 
+59. class StrictEnvironment(ExtensionLoaderMixin, Environment):
+60.     """Create strict Jinja2 environment.
+61. 
+62.     Jinja2 environment will raise error on undefined variable in template-
+63.     rendering context.
+64.     """
+65. 
+66.     def __init__(self, **kwargs: Any) -> None:
+67.         """Set the standard Cookiecutter StrictEnvironment.
+68. 
+69.         Also loading extensions defined in cookiecutter.json's _extensions key.
+70.         """
+71.         super().__init__(undefined=StrictUndefined, **kwargs)
+72.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter**
+
+"create_env_with_context" (/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter)
+
+<details>
+<summary>8 matches</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/utils.py:102:def create_env_with_context(context: dict[str, Any]) -> StrictEnvironment:
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/hooks.py:19:    create_env_with_context,
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/hooks.py:122:        env = create_env_with_context(context)
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/prompt.py:19:from cookiecutter.utils import create_env_with_context, rmtree
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/prompt.py:293:    env = create_env_with_context(context)
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/prompt.py:377:    env = create_env_with_context(context)
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py:31:    create_env_with_context,
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py:450:    env = create_env_with_context(context)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/utils.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/utils.py (lines 95-140)
+
+<details>
+<summary>13 lines</summary>
+
+```
+95.     base_dir = tempfile.mkdtemp(prefix='cookiecutter')
+96.     new_dir = f"{base_dir}/{repo_dir.name}"
+97.     logger.debug(f'Copying repo_dir from {repo_dir} to {new_dir}')
+98.     shutil.copytree(repo_dir, new_dir)
+99.     return Path(new_dir)
+100. 
+101. 
+102. def create_env_with_context(context: dict[str, Any]) -> StrictEnvironment:
+103.     """Create a jinja environment using the provided context."""
+104.     envvars = context.get('cookiecutter', {}).get('_jinja2_env_vars', {})
+105. 
+106.     return StrictEnvironment(context=context, keep_trailing_newline=True, **envvars)
+107.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 420-500)
+
+<details>
+<summary>81 lines</summary>
+
+```
+420.     )
+421.     run_hook_from_repo_dir(
+422.         repo_dir, hook_name, project_dir, context, delete_project_on_failure
+423.     )
+424. 
+425. 
+426. def generate_files(
+427.     repo_dir: Path | str,
+428.     context: dict[str, Any] | None = None,
+429.     output_dir: Path | str = '.',
+430.     overwrite_if_exists: bool = False,
+431.     skip_if_file_exists: bool = False,
+432.     accept_hooks: bool = True,
+433.     keep_project_on_failure: bool = False,
+434. ) -> str:
+435.     """Render the templates and saves them to files.
+436. 
+437.     :param repo_dir: Project template input directory.
+438.     :param context: Dict for populating the template's variables.
+439.     :param output_dir: Where to output the generated project dir into.
+440.     :param overwrite_if_exists: Overwrite the contents of the output directory
+441.         if it exists.
+442.     :param skip_if_file_exists: Skip the files in the corresponding directories
+443.         if they already exist
+444.     :param accept_hooks: Accept pre and post hooks if set to `True`.
+445.     :param keep_project_on_failure: If `True` keep generated project directory even when
+446.         generation fails
+447.     """
+448.     context = context or OrderedDict([])
+449. 
+450.     env = create_env_with_context(context)
+451. 
+452.     template_dir = find_template(repo_dir, env)
+453.     logger.debug('Generating project from %s...', template_dir)
+454. 
+455.     unrendered_dir = os.path.split(template_dir)[1]
+456.     try:
+457.         project_dir: Path | str
+458.         project_dir, output_directory_created = render_and_create_dir(
+459.             unrendered_dir, context, output_dir, env, overwrite_if_exists
+460.         )
+461.     except UndefinedError as err:
+462.         msg = f"Unable to create project directory '{unrendered_dir}'"
+463.         raise UndefinedVariableInTemplate(msg, err, context) from err
+464. 
+465.     # We want the Jinja path and the OS paths to match. Consequently, we'll:
+466.     #   + CD to the template folder
+467.     #   + Set Jinja's path to '.'
+468.     #
+469.     #  In order to build our files to the correct folder(s), we'll use an
+470.     # absolute path for the target folder (project_dir)
+471. 
+472.     project_dir = os.path.abspath(project_dir)
+473.     logger.debug('Project directory is %s', project_dir)
+474. 
+475.     # if we created the output directory, then it's ok to remove it
+476.     # if rendering fails
+477.     delete_project_on_failure = output_directory_created and not keep_project_on_failure
+478. 
+479.     if accept_hooks:
+480.         run_hook_from_repo_dir(
+481.             repo_dir, 'pre_gen_project', project_dir, context, delete_project_on_failure
+482.         )
+483. 
+484.     with work_in(template_dir):
+485.         env.loader = FileSystemLoader(['.', '../templates'])
+486. 
+487.         for root, dirs, files in os.walk('.'):
+488.             # We must separate the two types of dirs into different lists.
+489.             # The reason is that we don't want ``os.walk`` to go through the
+490.             # unrendered directories, since they will just be copied.
+491.             copy_dirs = []
+492.             render_dirs = []
+493. 
+494.             for d in sorted(dirs):
+495.                 d_ = os.path.normpath(os.path.join(root, d))
+496.                 # We check the full path, because that's how it can be
+497.                 # specified in the ``_copy_without_render`` setting, but
+498.                 # we store just the dir name
+499.                 if is_excluded_path(d_, context):
+500.                     logger.debug('Skipping excluded directory %s', d)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py (lines 500-570)
+
+<details>
+<summary>71 lines</summary>
+
+```
+500.                     logger.debug('Skipping excluded directory %s', d)
+501.                     continue
+502.                 elif is_copy_only_path(d_, context):
+503.                     logger.debug('Found copy only path %s', d)
+504.                     copy_dirs.append(d)
+505.                 else:
+506.                     render_dirs.append(d)
+507. 
+508.             for copy_dir in copy_dirs:
+509.                 indir = os.path.normpath(os.path.join(root, copy_dir))
+510.                 outdir = os.path.normpath(os.path.join(project_dir, indir))
+511.                 outdir = env.from_string(outdir).render(**context)
+512.                 logger.debug('Copying dir %s to %s without rendering', indir, outdir)
+513. 
+514.                 # The outdir is not the root dir, it is the dir which marked as copy
+515.                 # only in the config file. If the program hits this line, which means
+516.                 # the overwrite_if_exists = True, and root dir exists
+517.                 if os.path.isdir(outdir):
+518.                     shutil.rmtree(outdir)
+519.                 shutil.copytree(indir, outdir)
+520. 
+521.             # We mutate ``dirs``, because we only want to go through these dirs
+522.             # recursively
+523.             dirs[:] = render_dirs
+524.             for d in dirs:
+525.                 unrendered_dir = os.path.join(project_dir, root, d)
+526.                 try:
+527.                     render_and_create_dir(
+528.                         unrendered_dir, context, output_dir, env, overwrite_if_exists
+529.                     )
+530.                 except UndefinedError as err:
+531.                     if delete_project_on_failure:
+532.                         rmtree(project_dir)
+533.                     _dir = os.path.relpath(unrendered_dir, output_dir)
+534.                     msg = f"Unable to create directory '{_dir}'"
+535.                     raise UndefinedVariableInTemplate(msg, err, context) from err
+536. 
+537.             for f in sorted(files):
+538.                 infile = os.path.normpath(os.path.join(root, f))
+539.                 if is_excluded_path(infile, context):
+540.                     logger.debug('Skipping excluded file %s', infile)
+541.                     continue
+542.                 if is_copy_only_path(infile, context):
+543.                     outfile_tmpl = env.from_string(infile)
+544.                     outfile_rendered = outfile_tmpl.render(**context)
+545.                     outfile = os.path.join(project_dir, outfile_rendered)
+546.                     logger.debug(
+547.                         'Copying file %s to %s without rendering', infile, outfile
+548.                     )
+549.                     shutil.copyfile(infile, outfile)
+550.                     shutil.copymode(infile, outfile)
+551.                     continue
+552.                 try:
+553.                     generate_file(
+554.                         project_dir, infile, context, env, skip_if_file_exists
+555.                     )
+556.                 except UndefinedError as err:
+557.                     if delete_project_on_failure:
+558.                         rmtree(project_dir)
+559.                     msg = f"Unable to create file '{infile}'"
+560.                     raise UndefinedVariableInTemplate(msg, err, context) from err
+561. 
+562.     if accept_hooks:
+563.         run_hook_from_repo_dir(
+564.             repo_dir,
+565.             'post_gen_project',
+566.             project_dir,
+567.             context,
+568.             delete_project_on_failure,
+569.         )
+570.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### 💬 Copilot
+
+Now I understand the issue. Jinja2 normalizes CRLF to LF during template parsing, so by the time `_detect_newline` examines the rendered content, all CRLF has become LF. The fix is to detect newlines from the original source file before Jinja2 processes it.
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py
+
+```
+File /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### 💬 Copilot
+
+Now update `_detect_newline` to accept the source newline parameter, and add the `_detect_newline_from_raw` helper:
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py
+
+```
+File /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo/cookiecutter/generate.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 46s</sub>
+
+### 💬 Copilot
+
+Now let's run the tests:
+
+---
+
+<sub>⏱️ 1m 48s</sub>
+
+### ✅ `bash`
+
+**Run failing tests**
+
+$ docker exec bugbash-daf6c45b bash -c "cd /repo && python3 -m pytest tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf tests/test_generate_files.py::test_generate_files_with_windows_newline -xvs" 2>&1
+
+<details>
+<summary>34 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 2 items
+
+tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf PASSED
+tests/test_generate_files.py::test_generate_files_with_windows_newline PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.20-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+cookiecutter/__init__.py          2      0   100%
+cookiecutter/cli.py              77     77     0%   3-258
+cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+cookiecutter/environment.py      23      4    83%   41-43, 56
+cookiecutter/exceptions.py       27      4    85%   137-139, 143
+cookiecutter/extensions.py       70     30    57%   32, 45-49, 77, 105, 128-139, 142-144, 148-175
+cookiecutter/find.py             16      1    94%   35
+cookiecutter/generate.py        256    140    45%   52-53, 57, 74-76, 80, 101-106, 116-173, 190-222, 264-265, 268-269, 276-279, 293-297, 320, 323, 345-347, 352-361, 372-382, 394-395, 413-419, 442-448, 488-490, 522-533, 536-546, 552-562, 567-568, 570-578, 583-587
+cookiecutter/hooks.py            91     57    37%   42-48, 69-77, 86-105, 117-127, 142-144, 166-177, 186-201
+cookiecutter/log.py              22     22     0%   3-56
+cookiecutter/main.py             73     73     0%   8-212
+cookiecutter/prompt.py          191    152    20%   31-42, 53-58, 75-80, 88, 100-135, 146-158, 171, 181-189, 220-236, 241-247, 257-259, 275-281, 292-363, 376-403, 418-438
+cookiecutter/replay.py           25     25     0%   7-51
+cookiecutter/repository.py       42     42     0%   3-139
+cookiecutter/utils.py            53     20    62%   31-32, 40, 51-53, 76-77, 83-89, 94-99
+cookiecutter/vcs.py              63     63     0%   3-139
+cookiecutter/zipfile.py          64     64     0%   3-125
+-----------------------------------------------------------
+TOTAL                          1156    819    29%
+============================== 2 passed in 0.39s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 52s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me verify the final diff:
+
+---
+
+<sub>⏱️ 2m 22s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo && git diff
+
+<details>
+<summary>72 lines</summary>
+
+```diff
+diff --git a/cookiecutter/generate.py b/cookiecutter/generate.py
+index 639730d..83007c3 100644
+--- a/cookiecutter/generate.py
++++ b/cookiecutter/generate.py
+@@ -282,6 +282,11 @@ def generate_file(
+     # This is a by-design Jinja issue
+     infile_fwd_slashes = infile.replace(os.path.sep, '/')
+ 
++    # Detect newlines from the original source file before Jinja2 normalizes them
++    with open(infile, 'rb') as f:
++        raw_content = f.read()
++    source_newline = _detect_newline_from_raw(raw_content)
++
+     # Render the file
+     try:
+         tmpl = env.get_template(infile_fwd_slashes)
+@@ -292,7 +297,7 @@ def generate_file(
+         raise
+     rendered_file = tmpl.render(**context)
+ 
+-    newline = _detect_newline(context, rendered_file)
++    newline = _detect_newline(context, rendered_file, source_newline)
+ 
+     logger.debug('Writing contents to file %s', outfile)
+ 
+@@ -303,19 +308,36 @@ def generate_file(
+     shutil.copymode(infile, outfile)
+ 
+ 
++def _detect_newline_from_raw(raw_content: bytes) -> str | None:
++    """Detect the newline style from raw bytes of a file.
++
++    :param raw_content: The raw bytes of the file.
++    :return: The detected newline character string, or None if no newlines found.
++    """
++    if b'\r\n' in raw_content:
++        return '\r\n'
++    elif b'\r' in raw_content:
++        return '\r'
++    elif b'\n' in raw_content:
++        return '\n'
++    return None
++
++
+ def _detect_newline(
+     context: dict[str, Any],
+     rendered_content: str,
++    source_newline: str | None = None,
+ ) -> str | None:
+     """Detect the appropriate newline character for the output file.
+ 
+     Checks context configuration first, then falls back to auto-detection
+-    from the rendered content. Supports ``_new_lines`` for explicit newline
+-    configuration and ``_newline_normalization`` for standardizing line
+-    endings across the entire generated project.
++    from the source file's original newline style. Supports ``_new_lines``
++    for explicit newline configuration and ``_newline_normalization`` for
++    standardizing line endings across the entire generated project.
+ 
+     :param context: cookiecutter context dict.
+     :param rendered_content: The rendered file content to detect newlines from.
++    :param source_newline: The newline style detected from the original source file.
+     :return: The newline character string to use, or None for platform default.
+     """
+     if context['cookiecutter'].get('_new_lines', False):
+@@ -341,7 +363,12 @@ def _detect_newline(
+             normalization,
+         )
+ 
+-    # Auto-detect newline style from rendered content
++    # Use the newline style detected from the original source file
++    if source_newline is not None:
++        logger.debug('Using source file newline character %s', repr(source_newline))
++        return source_newline
++
++    # Fall back to auto-detect from rendered content
+     if '\r\n' in rendered_content:
+         newline = '\r\n'
+     elif '\r' in rendered_content:
+:
+<command with shellId: 2 is still running after 30 seconds. The command is still running. Check the output above - if it looks like the command is waiting for input, use write_bash to provide it. Otherwise, use read_bash to continue waiting for output, or stop_bash to stop it.>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 26s</sub>
+
+### ✅ `bash`
+
+**Show final patch with no pager**
+
+$ cd /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_claude-opus-4.6_eev5w9tu/repo && git --no-pager diff
+
+<details>
+<summary>71 lines</summary>
+
+```diff
+diff --git a/cookiecutter/generate.py b/cookiecutter/generate.py
+index 639730d..83007c3 100644
+--- a/cookiecutter/generate.py
++++ b/cookiecutter/generate.py
+@@ -282,6 +282,11 @@ def generate_file(
+     # This is a by-design Jinja issue
+     infile_fwd_slashes = infile.replace(os.path.sep, '/')
+ 
++    # Detect newlines from the original source file before Jinja2 normalizes them
++    with open(infile, 'rb') as f:
++        raw_content = f.read()
++    source_newline = _detect_newline_from_raw(raw_content)
++
+     # Render the file
+     try:
+         tmpl = env.get_template(infile_fwd_slashes)
+@@ -292,7 +297,7 @@ def generate_file(
+         raise
+     rendered_file = tmpl.render(**context)
+ 
+-    newline = _detect_newline(context, rendered_file)
++    newline = _detect_newline(context, rendered_file, source_newline)
+ 
+     logger.debug('Writing contents to file %s', outfile)
+ 
+@@ -303,19 +308,36 @@ def generate_file(
+     shutil.copymode(infile, outfile)
+ 
+ 
++def _detect_newline_from_raw(raw_content: bytes) -> str | None:
++    """Detect the newline style from raw bytes of a file.
++
++    :param raw_content: The raw bytes of the file.
++    :return: The detected newline character string, or None if no newlines found.
++    """
++    if b'\r\n' in raw_content:
++        return '\r\n'
++    elif b'\r' in raw_content:
++        return '\r'
++    elif b'\n' in raw_content:
++        return '\n'
++    return None
++
++
+ def _detect_newline(
+     context: dict[str, Any],
+     rendered_content: str,
++    source_newline: str | None = None,
+ ) -> str | None:
+     """Detect the appropriate newline character for the output file.
+ 
+     Checks context configuration first, then falls back to auto-detection
+-    from the rendered content. Supports ``_new_lines`` for explicit newline
+-    configuration and ``_newline_normalization`` for standardizing line
+-    endings across the entire generated project.
++    from the source file's original newline style. Supports ``_new_lines``
++    for explicit newline configuration and ``_newline_normalization`` for
++    standardizing line endings across the entire generated project.
+ 
+     :param context: cookiecutter context dict.
+     :param rendered_content: The rendered file content to detect newlines from.
++    :param source_newline: The newline style detected from the original source file.
+     :return: The newline character string to use, or None for platform default.
+     """
+     if context['cookiecutter'].get('_new_lines', False):
+@@ -341,7 +363,12 @@ def _detect_newline(
+             normalization,
+         )
+ 
+-    # Auto-detect newline style from rendered content
++    # Use the newline style detected from the original source file
++    if source_newline is not None:
++        logger.debug('Using source file newline character %s', repr(source_newline))
++        return source_newline
++
++    # Fall back to auto-detect from rendered content
+     if '\r\n' in rendered_content:
+         newline = '\r\n'
+     elif '\r' in rendered_content:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 30s</sub>
+
+### ✅ `stop_bash`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "shellId": "2"
+}
+```
+
+</details>
+
+```
+<command with id: 2 stopped>
+```
+
+
+---
+
+<sub>⏱️ 2m 35s</sub>
+
+### 💬 Copilot
+
+The fix is complete. 
+
+**Root cause:** Jinja2 normalizes all line endings to `\n` during template lexing, so CRLF (`\r\n`) in source templates becomes LF (`\n`) in the rendered output. The `_detect_newline` function was examining the *rendered* content (already normalized), so it always detected `\n`.
+
+**Fix:** Read the original source file in binary mode *before* Jinja2 processes it, detect its newline style, and use that when writing the output file. The `_new_lines` and `_newline_normalization` context settings still take priority.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
