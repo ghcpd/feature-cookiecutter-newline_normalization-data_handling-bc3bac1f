@@ -1,0 +1,48 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_goldeneye_tkknh9xx/repo  (read & edit files here)
+- Docker container: bugbash-30227cdd  (test here, repo mounted at /repo)
+
+## Problem Statement
+## CRLF line endings are converted to LF after upgrading
+
+I just updated to the latest version and my generated files are losing their Windows-style line endings. I have some templates that specifically use CRLF (\r\n) line endings because they need to work on Windows machines. Before the update, cookiecutter would preserve those line endings in the generated output. Now everything comes out with just LF (\n) line endings.
+
+This is a big problem for us because we generate config files for a mixed Windows/Linux team and some of our tooling is sensitive to line ending style. The .bat files and PowerShell scripts we generate are now broken because they don't have the right line endings anymore.
+
+I haven't changed anything about my templates or my cookiecutter.json. The template files themselves still have CRLF line endings (I checked in a hex editor). But the generated output files all have LF. It's like the tool is ignoring what's in the template and just using Unix line endings for everything.
+
+I'm running on Ubuntu 22.04 with Python 3.10. Could this be a platform issue? Maybe something changed with how Python handles line endings in a newer dependency? I also updated Jinja2 around the same time so maybe that's related.
+
+For what it's worth, templates that originally had LF line endings still generate correctly with LF. It's only the CRLF ones that are broken. And the _new_lines setting in cookiecutter.json still works if I set it explicitly - but I shouldn't have to do that, the auto-detection was working fine before.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-30227cdd bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_goldeneye_tkknh9xx/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-30227cdd bash -c "cd /repo && python3 -m pytest tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf tests/test_generate_files.py::test_generate_files_with_windows_newline -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_goldeneye_tkknh9xx/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_goldeneye_tkknh9xx/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-30227cdd bash -c "cd /repo && python3 -m pytest tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf tests/test_generate_files.py::test_generate_files_with_windows_newline -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-newline_normalization-data_handling-bc3bac1f_goldeneye_tkknh9xx/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
