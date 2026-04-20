@@ -292,7 +292,11 @@ def generate_file(
         raise
     rendered_file = tmpl.render(**context)
 
-    newline = _detect_newline(context, rendered_file)
+    # Read original template with newline='' to preserve raw line endings for detection,
+    # since Jinja2's FileSystemLoader normalizes \r\n to \n when reading templates.
+    with open(infile, encoding='utf-8', newline='') as raw_fh:
+        raw_content = raw_fh.read()
+    newline = _detect_newline(context, raw_content)
 
     logger.debug('Writing contents to file %s', outfile)
 
