@@ -292,7 +292,7 @@ def generate_file(
         raise
     rendered_file = tmpl.render(**context)
 
-    newline = _detect_newline(context, rendered_file)
+    newline = _detect_newline(context, rendered_file, infile)
 
     logger.debug('Writing contents to file %s', outfile)
 
@@ -306,16 +306,18 @@ def generate_file(
 def _detect_newline(
     context: dict[str, Any],
     rendered_content: str,
+    infile: str | None = None,
 ) -> str | None:
     """Detect the appropriate newline character for the output file.
 
     Checks context configuration first, then falls back to auto-detection
-    from the rendered content. Supports ``_new_lines`` for explicit newline
-    configuration and ``_newline_normalization`` for standardizing line
-    endings across the entire generated project.
+    from the template source and rendered content. Supports ``_new_lines`` for
+    explicit newline configuration and ``_newline_normalization`` for
+    standardizing line endings across the entire generated project.
 
     :param context: cookiecutter context dict.
     :param rendered_content: The rendered file content to detect newlines from.
+    :param infile: The template file to detect newlines from before rendering.
     :return: The newline character string to use, or None for platform default.
     """
     if context['cookiecutter'].get('_new_lines', False):
@@ -341,7 +343,23 @@ def _detect_newline(
             normalization,
         )
 
-    # Auto-detect newline style from rendered content
+    if infile:
+        with open(infile, encoding='utf-8', newline='') as file_handle:
+            source_content = file_handle.read()
+        if '\r\n' in source_content:
+            newline = '\r\n'
+            logger.debug('Using detected newline character %s', repr(newline))
+            return newline
+        if '\r' in source_content:
+            newline = '\r'
+            logger.debug('Using detected newline character %s', repr(newline))
+            return newline
+        if '\n' in source_content:
+            newline = '\n'
+            logger.debug('Using detected newline character %s', repr(newline))
+            return newline
+
+    # Auto-detect newline style from rendered content as a fallback.
     if '\r\n' in rendered_content:
         newline = '\r\n'
     elif '\r' in rendered_content:
