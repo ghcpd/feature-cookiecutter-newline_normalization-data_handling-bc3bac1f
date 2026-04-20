@@ -292,7 +292,10 @@ def generate_file(
         raise
     rendered_file = tmpl.render(**context)
 
-    newline = _detect_newline(context, rendered_file)
+    with open(infile, encoding='utf-8', newline='') as infile_handle:
+        infile_raw = infile_handle.read()
+
+    newline = _detect_newline(context, infile_raw, rendered_file)
 
     logger.debug('Writing contents to file %s', outfile)
 
@@ -305,17 +308,20 @@ def generate_file(
 
 def _detect_newline(
     context: dict[str, Any],
+    infile_content: str,
     rendered_content: str,
 ) -> str | None:
     """Detect the appropriate newline character for the output file.
 
     Checks context configuration first, then falls back to auto-detection
-    from the rendered content. Supports ``_new_lines`` for explicit newline
-    configuration and ``_newline_normalization`` for standardizing line
-    endings across the entire generated project.
+    from the template file contents and finally the rendered content.
+    Supports ``_new_lines`` for explicit newline configuration and
+    ``_newline_normalization`` for standardizing line endings across the
+    entire generated project.
 
     :param context: cookiecutter context dict.
-    :param rendered_content: The rendered file content to detect newlines from.
+    :param infile_content: The template file content to detect newlines from.
+    :param rendered_content: The rendered file content to use as a fallback.
     :return: The newline character string to use, or None for platform default.
     """
     if context['cookiecutter'].get('_new_lines', False):
@@ -341,8 +347,15 @@ def _detect_newline(
             normalization,
         )
 
-    # Auto-detect newline style from rendered content
-    if '\r\n' in rendered_content:
+    # Auto-detect newline style from the template file first because Jinja
+    # normalizes line endings while loading templates.
+    if '\r\n' in infile_content:
+        newline = '\r\n'
+    elif '\r' in infile_content:
+        newline = '\r'
+    elif '\n' in infile_content:
+        newline = '\n'
+    elif '\r\n' in rendered_content:
         newline = '\r\n'
     elif '\r' in rendered_content:
         newline = '\r'
